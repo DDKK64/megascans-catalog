@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" class="standalone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' blob: https://media.fab.com https://cdn1.epicgames.com; connect-src 'self' https://media.fab.com https://cdn1.epicgames.com">
+  <meta name="color-scheme" content="dark">
+  <title>Megascans Catalog</title>
+  <style><!--STYLE--></style>
+
+</head>
+<body>
+  <main class="shell" id="gallery">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1>Megascans <span>Catalog</span></h1>
+      </div>
+      <div class="header-actions">
+        <details id="display-menu" class="menu">
+          <summary>Display</summary>
+          <div class="panel display-panel">
+            <div class="thumbnail-settings">
+              <label><input type="checkbox" id="load-thumbnails" checked> Load thumbnails</label>
+            </div>
+            <label class="slider">
+              <span>Target thumbnail size <output id="size-value" for="size"></output></span>
+              <input id="size" type="range" min="160" max="420" step="10">
+            </label>
+            <fieldset>
+              <legend>Card metadata</legend>
+              <label><input type="checkbox" name="fields" value="title"> Title</label>
+              <label><input type="checkbox" name="fields" value="category"> Category</label>
+              <label><input type="checkbox" name="fields" value="tags"> Tags</label>
+              <label><input type="checkbox" name="fields" value="id"> Listing ID</label>
+            </fieldset>
+          </div>
+        </details>
+        <details id="browse-menu" class="menu">
+          <summary class="button primary">Browse Fab</summary>
+          <div class="panel browse-panel">
+            <a class="button" href="https://www.fab.com/sellers/Quixel%20Megascans"
+              target="_blank" rel="noopener noreferrer">Quixel Megascans</a>
+            <a class="button" href="https://www.fab.com/sellers/Quixel%20Megaplants"
+              target="_blank" rel="noopener noreferrer">Quixel Megaplants</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <div class="toolbar" aria-label="Catalog filters">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Search saved listings</span>
+        <input type="search" id="search" placeholder="Search or tag:wood">
+      </label>
+      <div class="category-fields" id="category-fields" role="group" aria-label="Category filters">
+        <label class="select-field">
+          <span>Category</span>
+          <select id="category"><option value="">All categories</option></select>
+        </label>
+      </div>
+      <label class="select-field">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="saved">Order saved</option>
+          <option value="recent" selected>Recently saved</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </label>
+      <label class="select-field page-size">
+        <span>Per page</span>
+        <select id="page-size">
+          <option value="12">12</option>
+          <option value="24">24</option>
+          <option value="48">48</option>
+          <option value="96">96</option>
+        </select>
+      </label>
+    </div>
+    <p id="notice" role="status" hidden></p>
+
+    <section aria-labelledby="results-title">
+      <div class="results-bar">
+        <div class="results-summary">
+          <h2 id="results-title" tabindex="-1">Saved listings</h2>
+          <p id="results-count" aria-live="polite">Loading catalog…</p>
+        </div>
+        <div class="page-controls" id="page-controls" hidden>
+          <nav id="pages-top" aria-label="Catalog pages"></nav>
+          <form id="jump">
+            <label class="visually-hidden" for="jump-to">Page number</label>
+            <input id="jump-to" type="number" min="1" step="1" inputmode="numeric" required>
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-decoration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h3 id="empty-title"></h3>
+        <p id="empty-description"></p>
+        <a id="empty-browse" class="button primary" href="https://www.fab.com/sellers/Quixel%20Megascans"
+          target="_blank" rel="noopener noreferrer">Browse Quixel Megascans <span aria-hidden="true">↗</span></a>
+        <button type="button" id="clear-filters">Clear filters</button>
+      </div>
+      <nav id="pages-bottom" class="bottom-pages" aria-label="Catalog pages at bottom" hidden></nav>
+    </section>
+  </main>
+<script type="application/json" id="catalog-data"><!--DATA--></script>
+<script><!--SCRIPT--></script>
+</body>
+</html>

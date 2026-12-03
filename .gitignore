@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.lock
+*.metadata.log
+*.metadata.sqlite3*
+*.scan.json
